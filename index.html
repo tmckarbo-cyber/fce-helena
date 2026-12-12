@@ -1,451 +1,342 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ca">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  
-  <!-- WhatsApp Preview -->
-  <meta property="og:title" content="🚆 Repte FCE Helena: Sabadell ⇄ BCN">
-  <meta property="og:description" content="El teu entrenament diari de tren per aprovar el First Certificate! ❤️">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1200&q=80">
-  <meta property="og:type" content="website">
-
-  <title>Helena's FCE Journey</title>
-  
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Confeti ultra ligero -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-
-  <style>
-    .flip-card { perspective: 1000px; }
-    .flip-card-inner { transition: transform 0.5s; transform-style: preserve-3d; }
-    .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
-    .flip-card-front, .flip-card-back { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-    .flip-card-back { transform: rotateY(180deg); }
-    @keyframes pulse-subtle { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
-    .pulse-subtle { animation: pulse-subtle 2s infinite ease-in-out; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:title" content="Helena, 3 minuts d'anglès">
+<meta property="og:description" content="Una mica cada dia: preguntes curtes, punts i ratxa, sense pressió.">
+<meta property="og:type" content="website">
+<title>Helena · 3 minuts d'anglès</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#fff7ed,#fdf2f8 55%,#eef2ff);color:#1e293b;min-height:100vh}
+  .wrap{max-width:480px;margin:0 auto;padding:20px 16px 40px}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  .logo{font-weight:900;font-size:20px}.logo span{color:#db2777}
+  .pills{display:flex;gap:8px}.pill{background:#fff;border:1px solid #f1e4d8;border-radius:999px;padding:7px 11px;font-weight:800;font-size:13px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+  .card{background:rgba(255,255,255,.92);border:1px solid #f3e8dc;border-radius:24px;padding:22px;box-shadow:0 12px 35px rgba(190,120,60,.10)}
+  h1{font-size:30px;line-height:1.12;margin:6px 0 10px} h2{margin:0 0 8px;font-size:24px}
+  .muted{color:#64748b;line-height:1.5}.small{font-size:13px}
+  .today{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+  .stat{background:#fff7ed;border-radius:16px;padding:13px;text-align:center}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:#78716c;text-transform:uppercase;letter-spacing:.04em}
+  button{font:inherit;cursor:pointer;border:0} button:active{transform:scale(.98)}
+  .primary{width:100%;background:linear-gradient(135deg,#db2777,#7c3aed);color:#fff;font-weight:900;font-size:17px;padding:16px;border-radius:16px;box-shadow:0 10px 22px rgba(219,39,119,.25)}
+  .secondary{width:100%;background:#eef2ff;color:#4338ca;font-weight:800;padding:14px;border-radius:16px;margin-top:10px}
+  .week{display:flex;justify-content:space-between;margin:16px 2px 4px}.day{text-align:center;font-size:11px;color:#94a3b8}.dot{width:34px;height:34px;border-radius:50%;background:#e2e8f0;display:grid;place-items:center;margin-bottom:5px;font-size:15px}.dot.done{background:#22c55e;color:#fff}.dot.today{outline:3px solid #f9a8d4}
+  .hidden{display:none!important}
+  .bar{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:12px 0 20px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#db2777,#7c3aed);border-radius:999px;transition:width .35s}
+  .chip{display:inline-block;background:#fdf2f8;color:#be185d;font-weight:800;font-size:12px;padding:6px 10px;border-radius:999px}
+  .prompt{font-size:23px;font-weight:800;line-height:1.35;margin:16px 0 6px}
+  .speak{background:#eef2ff;color:#4338ca;border-radius:999px;padding:8px 12px;font-weight:800;font-size:13px}
+  .options{display:grid;gap:11px;margin-top:20px}
+  .option{text-align:left;background:#fff;border:2px solid #e2e8f0;border-radius:16px;padding:15px 16px;font-size:17px;font-weight:700;color:#1e293b}
+  .option:hover{border-color:#f9a8d4}.option.good{background:#dcfce7;border-color:#22c55e}.option.bad{background:#fee2e2;border-color:#f87171;opacity:.75}.option:disabled{cursor:default}
+  .feedback{margin-top:16px;border-radius:16px;padding:15px;line-height:1.5}.feedback.good{background:#f0fdf4;color:#166534}.feedback.bad{background:#fff7ed;color:#9a3412}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .ghost{background:transparent;color:#64748b;font-weight:800;padding:10px}
+  .big{font-size:54px;text-align:center;margin:8px 0}
+  .rewards{margin-top:16px}.reward{display:flex;justify-content:space-between;gap:10px;background:#fff;border:1px solid #f3e8dc;border-radius:16px;padding:13px 15px;margin-top:9px}.reward.locked{opacity:.55}
+  footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:18px}
+</style>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen font-sans pb-16 selection:bg-indigo-500">
-
-  <!-- Top Bar: Estación actual y Racha -->
-  <header class="bg-slate-800/90 border-b border-slate-700/60 sticky top-0 z-40 backdrop-blur-md px-4 py-3">
-    <div class="max-w-md mx-auto flex items-center justify-between">
-      <div>
-        <span class="text-[10px] font-bold tracking-widest text-indigo-400 uppercase block">Missió FCE • Sabadell ⇄ BCN</span>
-        <h1 class="text-base font-extrabold text-white flex items-center gap-1.5">
-          <span>Helena</span>
-          <span id="rank-badge" class="text-[10px] bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-2 py-0.5 rounded-full font-semibold">Passatgera B2</span>
-        </h1>
-      </div>
-      <div class="flex items-center gap-2">
-        <div class="bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-lg text-center">
-          <span class="text-xs text-amber-400 font-black flex items-center gap-1">
-            🔥 <span id="streak-num">1</span>
-          </span>
-          <span class="text-[8px] text-slate-400 uppercase tracking-tight block">Dies</span>
-        </div>
-        <div class="bg-indigo-500/10 border border-indigo-500/30 px-2.5 py-1 rounded-lg text-center">
-          <span class="text-xs text-indigo-400 font-black">
-            <span id="xp-num">0</span> XP
-          </span>
-          <span class="text-[8px] text-slate-400 uppercase tracking-tight block">Punts</span>
-        </div>
-      </div>
-    </div>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">Helena<span>.</span> English</div>
+    <div class="pills"><div class="pill">🔥 <span id="streak">0</span></div><div class="pill">⭐ <span id="xp">0</span></div></div>
   </header>
 
-  <main class="max-w-md mx-auto px-4 mt-4 space-y-4">
-
-    <!-- Tarjeta de Progreso Mensual (Estaciones) -->
-    <div class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-4 shadow-sm">
-      <div class="flex justify-between items-center text-xs mb-2">
-        <span class="text-slate-400 font-medium">Línia de Progrés (Mes <span id="month-num">1</span> de 3)</span>
-        <span class="text-indigo-400 font-bold" id="station-name">Sabadell Rambla</span>
-      </div>
-      <div class="w-full bg-slate-700/60 h-2.5 rounded-full overflow-hidden flex">
-        <div id="progress-bar" class="bg-gradient-to-r from-indigo-500 to-emerald-400 h-full transition-all duration-700" style="width: 15%"></div>
-      </div>
-      <div class="flex justify-between text-[10px] text-slate-400 mt-2 font-mono">
-        <span>Sabadell</span>
-        <span>Sant Cugat</span>
-        <span>Sarrià</span>
-        <span>Pl. Catalunya 🎓</span>
-      </div>
+  <section id="home" class="card">
+    <div class="chip">Una mica cada dia</div>
+    <h1 id="greeting">Hola, Helena 👋</h1>
+    <p class="muted" id="home-text">Avui són només <b>6 preguntes curtes</b>, uns 3 minuts. Sense escriure frases senceres, sense pressió: toca, aprèn i suma punts.</p>
+    <div class="today">
+      <div class="stat"><b>6</b><span>preguntes</span></div>
+      <div class="stat"><b>3 min</b><span>aprox.</span></div>
+      <div class="stat"><b id="level">1</b><span>nivell</span></div>
     </div>
-
-    <!-- Temporizador de 12 min de viaje -->
-    <div class="bg-gradient-to-r from-indigo-950/80 to-slate-800 border border-indigo-800/40 rounded-2xl p-4 flex items-center justify-between">
-      <div>
-        <p class="text-[11px] text-indigo-300 font-semibold uppercase">Trajecte amb Tren (12 min)</p>
-        <p id="timer-text" class="text-2xl font-mono font-black text-white mt-0.5">12:00</p>
-      </div>
-      <button id="timer-btn" onclick="toggleTrainTimer()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-xl text-xs font-bold transition shadow-md active:scale-95">
-        Començar Trajecte
-      </button>
+    <div class="week" id="week"></div>
+    <button class="primary" id="start-btn" onclick="startDaily()">Començar el repte d'avui</button>
+    <button class="secondary" onclick="startExtra()">Una ronda extra de 3</button>
+    <div class="rewards">
+      <p class="muted small" style="margin-bottom:2px"><b>Petites recompenses per ratxa</b> · a cobrar a l'Oriol 😉</p>
+      <div id="rewards"></div>
     </div>
+  </section>
 
-    <!-- Selector de Misión: Ida vs Vuelta -->
-    <div class="grid grid-cols-2 gap-2 bg-slate-800/40 p-1 rounded-xl border border-slate-800">
-      <button onclick="switchTab('ida')" id="tab-ida" class="py-2.5 px-3 rounded-lg text-xs font-bold transition-all bg-indigo-600 text-white shadow-sm flex items-center justify-center gap-1.5">
-        <span>🌅</span>
-        <div class="text-left leading-tight">
-          <p>Anada (Sabadell ➔ BCN)</p>
-          <span class="text-[9px] font-normal opacity-80" id="ida-status">Pendent avui</span>
-        </div>
-      </button>
-      <button onclick="switchTab('vuelta')" id="tab-vuelta" class="py-2.5 px-3 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white flex items-center justify-center gap-1.5">
-        <span>🌇</span>
-        <div class="text-left leading-tight">
-          <p>Tornada (BCN ➔ Sabadell)</p>
-          <span class="text-[9px] font-normal opacity-80" id="vuelta-status">Pendent avui</span>
-        </div>
-      </button>
+  <section id="quiz" class="card hidden">
+    <div class="row"><span class="chip" id="q-type">Vocabulari</span><span class="muted small" id="q-count">1 / 6</span></div>
+    <div class="bar"><i id="q-bar" style="width:0%"></i></div>
+    <div class="prompt" id="q-prompt"></div>
+    <button class="speak" onclick="speakPrompt()">🔊 Escoltar-ho</button>
+    <div class="options" id="q-options"></div>
+    <div id="q-feedback" class="feedback hidden"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="ghost" id="hint-btn" onclick="showHint()">💡 Pista</button>
+      <button class="ghost" onclick="goHome()">Sortir</button>
     </div>
+    <button class="primary hidden" id="next-btn" onclick="nextQuestion()" style="margin-top:8px">Següent</button>
+  </section>
 
-    <!-- SECCIÓN ANADA: Use of English & Cambridge Patterns -->
-    <section id="section-ida" class="space-y-3">
-      <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-5 shadow-sm">
-        <div class="flex justify-between items-center mb-3">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-400">Part 4: Key Word Transformation</span>
-          <span class="text-[10px] bg-slate-700 text-slate-300 px-2 py-0.5 rounded" id="trans-level">Nivell 1</span>
-        </div>
-
-        <p class="text-xs text-slate-400 mb-4">Completa la 2ª frase emprant entre <strong>2 i 5 paraules</strong> (incloent la paraula en majúscula):</p>
-
-        <div class="bg-slate-900/90 border border-slate-700/80 rounded-xl p-4 space-y-3 mb-4">
-          <p class="text-sm font-medium text-slate-200" id="trans-origin">Loading sentence...</p>
-          
-          <div class="inline-block px-3 py-1 bg-indigo-950 text-indigo-300 border border-indigo-700 rounded-md font-mono font-black text-sm tracking-widest" id="trans-keyword">
-            KEYWORD
-          </div>
-          
-          <div class="text-sm text-slate-300 space-y-2 pt-1">
-            <span id="trans-prefix" class="block font-medium">...</span>
-            <input type="text" id="trans-input" placeholder="Escriu aquí la resposta..." autocomplete="off" autocorrect="off" autocapitalize="off" class="w-full bg-slate-800 border-2 border-slate-600 focus:border-indigo-500 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none">
-            <span id="trans-suffix" class="block font-medium">...</span>
-          </div>
-        </div>
-
-        <button onclick="checkTransformation()" id="trans-check-btn" class="w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-sm font-bold shadow-md active:scale-95 transition">
-          Comprovar Resposta
-        </button>
-
-        <div id="trans-feedback" class="mt-3 p-3.5 rounded-xl hidden text-xs leading-relaxed"></div>
-
-        <button onclick="nextTransformation()" id="trans-next-btn" class="hidden w-full mt-3 py-2.5 bg-slate-700 hover:bg-slate-600 text-white rounded-xl text-xs font-bold transition">
-          Següent Repte ➔
-        </button>
-      </div>
-    </section>
-
-    <!-- SECCIÓN TORNADA: Flashcards Phrasal Verbs & Collocations -->
-    <section id="section-vuelta" class="space-y-3 hidden">
-      <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-5 shadow-sm text-center">
-        <div class="flex justify-between items-center mb-2">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Phrasal Verbs & Idioms Cambridge</span>
-          <span class="text-[10px] text-slate-400" id="card-counter">1 / 10</span>
-        </div>
-        <p class="text-xs text-slate-400 mb-4">Toca la targeta per girar-la i memoritzar l'estructura:</p>
-
-        <div class="flip-card w-full h-56 cursor-pointer mx-auto" onclick="toggleCardFlip(this)">
-          <div class="flip-card-inner relative w-full h-full">
-            <!-- Front -->
-            <div class="flip-card-front absolute inset-0 bg-gradient-to-br from-indigo-700 to-indigo-900 border border-indigo-500/30 rounded-2xl p-6 flex flex-col justify-center items-center shadow-lg">
-              <span class="text-[10px] uppercase font-bold text-indigo-300 tracking-wider mb-2">Phrasal Verb Clau</span>
-              <h3 class="text-2xl font-black text-white" id="card-term">come across</h3>
-              <p class="text-[11px] text-indigo-200/70 mt-3 flex items-center gap-1">Toca per veure el significat 🔄</p>
-            </div>
-            <!-- Back -->
-            <div class="flip-card-back absolute inset-0 bg-slate-900 border-2 border-emerald-500/60 rounded-2xl p-5 flex flex-col justify-center items-center shadow-lg text-slate-200">
-              <h4 class="text-base font-bold text-emerald-400 mb-1" id="card-def">Trobar per casualitat</h4>
-              <p class="text-xs italic bg-slate-800 p-2.5 rounded-lg border border-slate-700 mt-2 w-full text-slate-300" id="card-ex">"I came across my old English notes yesterday."</p>
-              <p class="text-[10px] text-amber-400 font-semibold mt-2" id="card-tip">⚠️ Mai s'utilitza en veu passiva.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex justify-between items-center mt-5 gap-3">
-          <button onclick="prevCard()" class="px-4 py-2.5 bg-slate-700 hover:bg-slate-600 rounded-xl text-xs font-bold text-slate-200 w-1/3 active:scale-95 transition">⬅ Anterior</button>
-          <button onclick="markCardLearned()" class="px-3 py-2.5 bg-emerald-600 hover:bg-emerald-500 rounded-xl text-xs font-bold text-white flex-1 active:scale-95 transition shadow-sm">Ja me'l sé! ✓</button>
-          <button onclick="nextCard()" class="px-4 py-2.5 bg-slate-700 hover:bg-slate-600 rounded-xl text-xs font-bold text-slate-200 w-1/3 active:scale-95 transition">Següent ➡</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ZONA RECOMPENSES DE RATXA (VALES REALS D'AMOR) -->
-    <div class="bg-gradient-to-r from-rose-950/40 to-slate-800 border border-rose-900/40 rounded-2xl p-4">
-      <div class="flex justify-between items-center mb-3">
-        <div>
-          <h3 class="text-xs font-bold text-rose-300 uppercase tracking-wider flex items-center gap-1.5">
-            🎁 Recompenses per Ratxa Diària
-          </h3>
-          <p class="text-[10px] text-slate-400">Vales reals que pots cobrar al teu xicot quan assoleixis la ratxa:</p>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 gap-2 text-xs" id="rewards-container">
-        <!-- Generat automàticament per JS -->
-      </div>
+  <section id="done" class="card hidden">
+    <div class="big">🎉</div>
+    <h2 style="text-align:center" id="done-title">Fet per avui!</h2>
+    <p class="muted" style="text-align:center" id="done-text"></p>
+    <div class="today">
+      <div class="stat"><b id="done-points">0</b><span>punts</span></div>
+      <div class="stat"><b id="done-correct">0/6</b><span>encerts</span></div>
+      <div class="stat"><b id="done-streak">0</b><span>dies de ratxa</span></div>
     </div>
+    <button class="primary" onclick="startExtra()">Encara en vull 3 més</button>
+    <button class="secondary" onclick="goHome()">Tornar a l'inici</button>
+  </section>
 
-  </main>
+  <footer>Fet amb ❤️ per a l'Helena · una mica cada dia val més que molt un sol dia</footer>
+</div>
 
-  <script>
-    // --- MOTOR D'ÀUDIO SINTÈTIC (Dopamina sense dependències externes) ---
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    function playRewardSound(type) {
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
+<script>
+// Banc ampli i variat: vocabulari, gramàtica suau, phrasal verbs en context,
+// collocations i transformacions amb opcions (res d'escriure frases senceres).
+// [tipus, pregunta, opcions, resposta correcta, pista, explicació]
+const BANK = [
+["Vocabulari","What does “busy” mean?",["Ocupat/ada","Cansat/ada","Content/a"],0,"Think of a full diary.","“Busy” = ocupat. Ex: I'm busy today."],
+["Completa","I usually ___ coffee in the morning.",["drink","drinks","drinking"],0,"I / you / we / they + verb base.","Amb “I” fem servir la forma base: I drink."],
+["Phrasal verb","Please ___ your shoes before you come in.",["take off","put on","look after"],0,"The opposite of “put on”.","“Take off” = treure's (roba, sabates)."],
+["Vocabulari","Which word means “a place where you buy bread”?",["Bakery","Library","Pharmacy"],0,"Bread comes from a baker.","“Bakery” = fleca."],
+["Gramàtica suau","She ___ to work by bus every day.",["goes","go","going"],0,"He / she / it adds -s.","Amb “she”: she goes."],
+["Collocation","I need to ___ a decision soon.",["make","do","take a photo"],0,"We “make” decisions.","“Make a decision” = prendre una decisió."],
+["Completa","We ___ a great film last night.",["watched","watch","watches"],0,"Last night = past.","Passat de watch: watched."],
+["Vocabulari","“Cheap” is the opposite of…",["expensive","easy","empty"],0,"Think about prices.","Cheap = barat; expensive = car."],
+["Phrasal verb","Can you ___ the music? It's too loud.",["turn down","turn up","get up"],0,"Less volume, please.","“Turn down” = abaixar el volum."],
+["Gramàtica suau","There ___ two cats in the garden.",["are","is","am"],0,"Two cats = plural.","Amb plural: there are."],
+["Completa","I'm looking forward ___ the weekend.",["to","for","at"],0,"This phrase always takes “to” + -ing.","“Look forward to” + verb en -ing."],
+["Vocabulari","What is the weather like? It's ___ and sunny.",["warm","hungry","busy"],0,"Sunny days feel…","“Warm” = càlid."],
+["Transformació amb opcions","“I started learning English in 2024.” → I ___ English since 2024.",["have been learning","learn yesterday","am learn"],0,"Since + a point in time.","“Have been learning since…” per a una acció que continua."],
+["Collocation","Let's ___ a break and have some tea.",["take","make a bed","do homework"],0,"A short rest.","“Take a break” = fer una pausa."],
+["Completa","He is taller ___ his brother.",["than","then","that"],0,"Comparatives use this word.","Taller than = més alt que."],
+["Vocabulari","Which one can you eat?",["A sandwich","A ticket","A key"],0,"Lunch time!","“Sandwich” = entrepà."],
+["Phrasal verb","We ran ___ of milk, so I went to the shop.",["out","up","into"],0,"No milk left.","“Run out of” = quedar-se sense."],
+["Gramàtica suau","___ you like some water?",["Would","Do yesterday","Are go"],0,"A polite offer.","“Would you like…?” per oferir alguna cosa."],
+["Completa","My keys are ___ the table.",["on","in yesterday","at Monday"],0,"On a surface.","“On the table” = sobre la taula."],
+["Vocabulari","“Difficult” is similar to…",["hard","happy","hungry"],0,"Not easy.","Difficult = hard = difícil."],
+["Collocation","She ___ a lot of photos on holiday.",["took","made a cake","did a photo"],0,"With a camera.","“Take a photo” = fer una foto."],
+["Completa","If it rains tomorrow, we ___ at home.",["will stay","stayed yesterday","stays"],0,"Tomorrow = future.","If + present, will + verb."],
+["Phrasal verb","Don't give ___! You're doing well.",["up","in the morning","out of"],0,"Keep trying.","“Give up” = rendir-se."],
+["Vocabulari","A “journey” is…",["a trip","a job","a joke"],0,"From A to B.","“Journey” = viatge."],
+["Gramàtica suau","I have lived here ___ five years.",["for","since Monday","from yesterday"],0,"Five years = a period of time.","“For” + període; “since” + moment concret."],
+["Completa","The shop closes ___ 8 pm.",["at","in Monday","on June"],0,"Times take “at”.","“At 8 pm” = a les 8 del vespre."],
+["Vocabulari","Which word is a job?",["Teacher","Table","Tomorrow"],0,"A person at school.","“Teacher” = professor/a."],
+["Collocation","I ___ my homework before dinner.",["do","make a noise","take a bus"],0,"Homework goes with this verb.","“Do homework” = fer els deures."],
+["Phrasal verb","Can you look ___ my cat this weekend?",["after","up the sky","for yesterday"],0,"Take care of her.","“Look after” = cuidar."],
+["Completa","This book is ___ than that one.",["more interesting","interestinger","most interesting yesterday"],0,"Long adjectives use “more”.","More interesting than = més interessant que."],
+["Vocabulari","“Early” is the opposite of…",["late","easy","empty"],0,"Think about time.","Early = d'hora; late = tard."],
+["Transformació amb opcions","“It's possible she is at home.” → She ___ at home.",["might be","must yesterday","is be"],0,"Possible, not certain.","“Might be” = potser és / potser està."],
+["Completa","We decided ___ a new sofa.",["to buy","buy yesterday","buying to"],0,"Decide + to + verb.","“Decide to buy” = decidir comprar."],
+["Collocation","He ___ a shower every morning.",["has","makes a shower","does a shower"],0,"In British English: have a shower.","“Have a shower” = dutxar-se."],
+["Vocabulari","What do you wear on your feet?",["Shoes","Gloves","A hat"],0,"Not on your hands or head.","“Shoes” = sabates."],
+["Phrasal verb","I came ___ an old friend in town.",["across","up with yesterday","out of"],0,"By chance.","“Come across” = trobar per casualitat."],
+["Gramàtica suau","She was cooking when I ___ home.",["arrived","arrive tomorrow","arrives"],0,"A short past action interrupts a longer one.","Past continuous + past simple."],
+["Completa","I'm interested ___ photography.",["in","on Monday","at yesterday"],0,"Interested ___ something.","“Interested in” = interessat en."],
+["Vocabulari","“Tired” means you need…",["rest","money","a ticket"],0,"After a long day…","“Tired” = cansat/ada."],
+["Collocation","Please ___ attention to the instructions.",["pay","buy","sell"],0,"Listen carefully.","“Pay attention” = parar atenció."],
+["Completa","You ___ smoke here. It's not allowed.",["mustn't","don't have to yesterday","might to"],0,"Not allowed = prohibition.","“Mustn't” = no has de / està prohibit."],
+["Phrasal verb","The meeting was put ___ until Friday.",["off","on shoes","up early"],0,"Postponed.","“Put off” = posposar."],
+["Vocabulari","Which one is a fruit?",["An apple","A carrot","Rice"],0,"Sweet and round.","“Apple” = poma."],
+["Transformació amb opcions","“I regret not studying more.” → I wish I ___ more.",["had studied","study tomorrow","am studying yesterday"],0,"A regret about the past.","“I wish I had studied” = tant de bo hagués estudiat."],
+["Completa","The film was so ___ that I fell asleep.",["boring","bored person","bore yesterday"],0,"The film causes the feeling.","Boring = avorrit (la cosa); bored = avorrit (la persona)."],
+["Collocation","We ___ a lot of fun at the party.",["had","made a fun","did fun"],0,"Enjoy yourself.","“Have fun” = passar-s'ho bé."],
+["Vocabulari","A “neighbour” lives…",["near you","in your bag","under the sea"],0,"Next door, maybe.","“Neighbour” = veí/veïna."],
+["Gramàtica suau","This is the ___ day of my life!",["best","better yesterday","goodest"],0,"The superlative of good.","Good → better → the best."],
+["Completa","She asked me where I ___.", ["lived","live tomorrow","living yesterday"],0,"Reported questions go back a tense.","“Where do you live?” → she asked where I lived."],
+["Phrasal verb","Let's get ___ this weekend for coffee.",["together","up at seven","out of milk"],0,"Meet each other.","“Get together” = quedar / trobar-se."],
+["Vocabulari","“Safe” is the opposite of…",["dangerous","quiet","clean"],0,"Think about risk.","Safe = segur; dangerous = perillós."],
+["Collocation","I need to ___ an appointment with the dentist.",["make","do an appointment yesterday","take a photo"],0,"Book a time.","“Make an appointment” = demanar hora."],
+["Completa","He drives very ___.", ["carefully","careful yesterday","care"],0,"How does he drive? Adverb.","Carefully = amb compte."],
+["Transformació amb opcions","“Although it was cold, we went out.” → We went out ___ the cold.",["in spite of","because yesterday","so that"],0,"Contrast, not cause.","“In spite of” = malgrat."],
+["Vocabulari","Which word means “very big”?",["Huge","Tiny","Quiet"],0,"Bigger than big.","“Huge” = enorme."],
+["Completa","I'm not used ___ getting up so early.",["to","for yesterday","at Monday"],0,"Used to + -ing here means accustomed.","“Be used to + -ing” = estar acostumat a."],
+["Phrasal verb","She turned ___ the job offer.",["down","up the volume","off the light yesterday"],0,"She said no.","“Turn down” també = rebutjar."],
+["Collocation","Don't ___ a noise, the baby is sleeping.",["make","do a noise yesterday","take a noise"],0,"Noise goes with this verb.","“Make a noise” = fer soroll."],
+["Vocabulari","“Remember” is the opposite of…",["forget","arrive","borrow"],0,"Think about memory.","Remember = recordar; forget = oblidar."],
+["Gramàtica suau","By this time tomorrow, I ___ in London.",["will be","was yesterday","am be"],0,"Tomorrow at this time.","“Will be” per a un moment futur."]
+];
 
-      if (type === 'correct') {
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5
-        osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.1); // A5
-        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.35);
-      } else if (type === 'fanfare') {
-        const notes = [523.25, 659.25, 783.99, 1046.50];
-        notes.forEach((freq, idx) => {
-          const o = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
-          o.connect(g);
-          g.connect(audioCtx.destination);
-          o.frequency.value = freq;
-          g.gain.setValueAtTime(0.15, audioCtx.currentTime + idx * 0.08);
-          g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.08 + 0.3);
-          o.start(audioCtx.currentTime + idx * 0.08);
-          o.stop(audioCtx.currentTime + idx * 0.08 + 0.3);
-        });
-      }
+const REWARDS = [
+  {days:3,  title:"☕ Cafè i croissant", desc:"Pagat per l'Oriol"},
+  {days:7,  title:"🍷 Sopar a triar", desc:"Tu tries el lloc"},
+  {days:14, title:"💆 Massatge de 30 min", desc:"Post-estudi, garantit"},
+  {days:30, title:"🚗 Escapada de cap de setmana", desc:"Celebració oficial"}
+];
+
+// Estat persistent (migra punts i ratxa de la versió anterior)
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set(k,v){ localStorage.setItem(k,JSON.stringify(v)); }
+};
+let xp     = store.get('helena2_xp', parseInt(localStorage.getItem('fce_helena_xp')||0));
+let streak = store.get('helena2_streak', parseInt(localStorage.getItem('fce_helena_streak')||0));
+let doneDates = store.get('helena2_done', []);       // ['2026-12-12', ...]
+let reviewIds = store.get('helena2_review', []);     // preguntes fallades que tornaran
+let seenCount = store.get('helena2_seen', {});       // id -> vegades vista
+
+const todayKey = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const level = () => Math.floor(xp/150)+1;
+
+function save(){ store.set('helena2_xp',xp); store.set('helena2_streak',streak); store.set('helena2_done',doneDates); store.set('helena2_review',reviewIds); store.set('helena2_seen',seenCount); }
+
+// Aleatori amb llavor: el repte d'avui és el mateix tot el dia, i demà canvia
+function seededShuffle(arr, seed){
+  const a=[...arr]; let s=seed;
+  const rnd=()=>{ s=(s*1103515245+12345)%2147483648; return s/2147483648; };
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function dailyIds(){
+  const seed = parseInt(todayKey().replaceAll('-',''),10);
+  const all = BANK.map((_,i)=>i);
+  // Primer les de repàs (fallades abans), després les menys vistes, tot barrejat per dia
+  const shuffled = seededShuffle(all, seed);
+  shuffled.sort((a,b)=>(seenCount[a]||0)-(seenCount[b]||0));
+  const review = reviewIds.filter(id=>BANK[id]).slice(0,2);
+  const rest = shuffled.filter(id=>!review.includes(id));
+  return [...review, ...rest].slice(0,6);
+}
+
+let session=null; // {ids, pos, points, correct, isDaily, tries, answered}
+
+function show(id){ ['home','quiz','done'].forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==id)); window.scrollTo({top:0,behavior:'smooth'}); }
+
+function renderHome(){
+  document.getElementById('xp').textContent=xp;
+  document.getElementById('streak').textContent=streak;
+  document.getElementById('level').textContent=level();
+  const doneToday = doneDates.includes(todayKey());
+  document.getElementById('greeting').textContent = doneToday ? 'Molt bé, Helena 🌟' : 'Hola, Helena 👋';
+  document.getElementById('home-text').innerHTML = doneToday
+    ? 'El repte d\'avui ja està fet. Si et ve de gust, fes una ronda extra curta; si no, fins demà!'
+    : 'Avui són només <b>6 preguntes curtes</b>, uns 3 minuts. Sense escriure frases senceres, sense pressió: toca, aprèn i suma punts.';
+  document.getElementById('start-btn').textContent = doneToday ? 'Repetir el repte d\'avui' : 'Començar el repte d\'avui';
+  // Setmana (dilluns a diumenge)
+  const names=['Dl','Dt','Dc','Dj','Dv','Ds','Dg'];
+  const now=new Date(); const monday=new Date(now); monday.setDate(now.getDate()-((now.getDay()+6)%7));
+  document.getElementById('week').innerHTML = names.map((n,i)=>{
+    const d=new Date(monday); d.setDate(monday.getDate()+i);
+    const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const done=doneDates.includes(key), isToday=key===todayKey();
+    return `<div class="day"><div class="dot ${done?'done':''} ${isToday?'today':''}">${done?'✓':d.getDate()}</div>${n}</div>`;
+  }).join('');
+  document.getElementById('rewards').innerHTML = REWARDS.map(r=>{
+    const unlocked = streak>=r.days;
+    return `<div class="reward ${unlocked?'':'locked'}"><span><b>${r.title}</b><br><span class="muted small">${r.desc}</span></span><span>${unlocked?'🎁':'🔒 '+r.days+' dies'}</span></div>`;
+  }).join('');
+  show('home');
+}
+
+function startDaily(){ session={ids:dailyIds(),pos:0,points:0,correct:0,isDaily:true,tries:0,answered:false}; renderQuestion(); show('quiz'); }
+function startExtra(){
+  const pool=BANK.map((_,i)=>i).sort((a,b)=>(seenCount[a]||0)-(seenCount[b]||0));
+  const ids=seededShuffle(pool.slice(0,18), Date.now()%2147483647).slice(0,3);
+  session={ids,pos:0,points:0,correct:0,isDaily:false,tries:0,answered:false}; renderQuestion(); show('quiz');
+}
+
+function current(){ return BANK[session.ids[session.pos]]; }
+
+function renderQuestion(){
+  const [type,prompt,options] = current();
+  session.tries=0; session.answered=false;
+  document.getElementById('q-type').textContent=type;
+  document.getElementById('q-count').textContent=(session.pos+1)+' / '+session.ids.length;
+  document.getElementById('q-bar').style.width=(session.pos/session.ids.length*100)+'%';
+  document.getElementById('q-prompt').textContent=prompt;
+  const fb=document.getElementById('q-feedback'); fb.className='feedback hidden'; fb.textContent='';
+  document.getElementById('next-btn').classList.add('hidden');
+  document.getElementById('hint-btn').classList.remove('hidden');
+  const order=seededShuffle(options.map((_,i)=>i), Date.now()%2147483647+session.pos);
+  document.getElementById('q-options').innerHTML=order.map(i=>
+    `<button class="option" onclick="answer(${i},this)">${options[i]}</button>`).join('');
+}
+
+function answer(i,btn){
+  if(session.answered) return;
+  const [, , options, correct, , explanation] = current();
+  const id=session.ids[session.pos];
+  const fb=document.getElementById('q-feedback');
+  if(i===correct){
+    session.answered=true;
+    const pts = session.tries===0 ? 10 : 5;
+    session.points+=pts; session.correct++;
+    btn.classList.add('good');
+    document.querySelectorAll('.option').forEach(b=>b.disabled=true);
+    fb.className='feedback good';
+    fb.innerHTML=`✅ <b>Molt bé! +${pts} punts.</b><br>${explanation}`;
+    reviewIds=reviewIds.filter(x=>x!==id);
+    seenCount[id]=(seenCount[id]||0)+1; save();
+    document.getElementById('next-btn').classList.remove('hidden');
+    document.getElementById('next-btn').textContent = session.pos+1<session.ids.length ? 'Següent' : 'Veure el resultat 🎉';
+    if(typeof confetti==='function' && session.tries===0) confetti({particleCount:45,spread:60,origin:{y:.75}});
+  } else {
+    session.tries++;
+    btn.classList.add('bad'); btn.disabled=true;
+    if(session.tries>=2){
+      session.answered=true;
+      document.querySelectorAll('.option').forEach(b=>{ b.disabled=true; if(b.textContent===options[correct]) b.classList.add('good'); });
+      fb.className='feedback bad';
+      fb.innerHTML=`💪 <b>Gairebé!</b> La bona era “${options[correct]}”.<br>${explanation}<br><span class="small">Te la tornaré a posar un altre dia, sense drama.</span>`;
+      if(!reviewIds.includes(id)) reviewIds.push(id);
+      seenCount[id]=(seenCount[id]||0)+1; save();
+      document.getElementById('next-btn').classList.remove('hidden');
+      document.getElementById('next-btn').textContent = session.pos+1<session.ids.length ? 'Següent' : 'Veure el resultat 🎉';
+    } else {
+      fb.className='feedback bad';
+      fb.innerHTML='🤔 <b>Aquesta no.</b> Prova-ho una vegada més, tu pots.';
     }
+  }
+}
 
-    // --- BASE DE DADES DE CONTINGUTS (Cambridge FCE B2) ---
-    const transformExercises = [
-      { origin: "I'm sure it was Ana who left the door open.", keyword: "MUST", prefix: "Ana", suffix: "the door open.", answers: ["must have left"], explanation: "Deducció en passat amb certesa: MUST + HAVE + PARTICIPI." },
-      { origin: "They will probably cancel the match because of the rain.", keyword: "OFF", prefix: "The match will probably", suffix: "because of the rain.", answers: ["be called off"], explanation: "Phrasal verb passiu: 'call off' (cancel·lar) passa a 'be called off'." },
-      { origin: "I haven't been to the cinema for two months.", keyword: "TIME", prefix: "The last", suffix: "to the cinema was two months ago.", answers: ["time i went", "time that i went"], explanation: "Transformació clàssica: Present Perfect negativa a 'The last time + Past Simple'." },
-      { origin: "It's a pity I didn't study harder for the exam.", keyword: "WISH", prefix: "I", suffix: "harder for the exam.", answers: ["wish i had studied"], explanation: "Wish per a penediments del passat: I WISH + PAST PERFECT." },
-      { origin: "Although the weather was awful, we enjoyed the hike.", keyword: "SPITE", prefix: "We enjoyed the hike", suffix: "the awful weather.", answers: ["in spite of"], explanation: "In spite of funciona com a preposició composta seguida de substantiu." },
-      { origin: "They believe the thief entered through the balcony.", keyword: "THOUGHT", prefix: "The thief is", suffix: "through the balcony.", answers: ["thought to have entered"], explanation: "Passiva impersonal avançada: 'is thought to have entered'." },
-      { origin: "I advise you to book the flight tickets well in advance.", keyword: "BETTER", prefix: "You", suffix: "the flight tickets well in advance.", answers: ["had better book"], explanation: "'Had better + infinitiu sense to' significa que convé fermament fer-ho." }
-    ];
+function showHint(){
+  const hint=current()[4];
+  const fb=document.getElementById('q-feedback');
+  fb.className='feedback bad'; fb.innerHTML='💡 <b>Pista:</b> '+hint;
+}
 
-    const phrasalCards = [
-      { term: "Look forward to", def: "Tenir moltes ganes de quelcom", ex: "I'm looking forward to finishing my exams.", tip: "⚠️ Sempre seguit de substantiu o verb en -ING!" },
-      { term: "Put off", def: "Posposar quelcom", ex: "Don't put off your revision until the last week.", tip: "Sinònim formal clau de Cambridge: 'Postpone'." },
-      { term: "Run out of", def: "Quedar-se sense quelcom (exhaurir)", ex: "We have run out of coffee, I need to buy more.", tip: "Molt comú en les proves de Listening." },
-      { term: "Turn down", def: "Rebutjar una oferta / Abaixar volum", ex: "She turned down the job offer in Madrid.", tip: "Té dos sentits: rebutjar i rebaixar intensitat." },
-      { term: "Get by", def: "Espavilar-se / Sobreviure econòmicament o lingüísticament", ex: "My English is basic, but I can get by in London.", tip: "Super comú a l'examen oral (Speaking)." },
-      { term: "Make up for", def: "Compensar quelcom negatiu", ex: "He bought her flowers to make up for being late.", tip: "Phrasal verb de tres paraules (inseparable)." },
-      { term: "Bring up", def: "Mencionar un tema / Criar fills", ex: "Don't bring up the budget problem during the meeting.", tip: "Separable: 'bring it up'." }
-    ];
+function speakPrompt(){
+  try{
+    const text=current()[1].replace(/___/g,' blank ').replace(/[“”]/g,'');
+    const u=new SpeechSynthesisUtterance(text); u.lang='en-GB'; u.rate=.92;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){}
+}
 
-    const rewardsList = [
-      { days: 3, title: "Cafè i Croissant", desc: "Pagat per ell abans d'agafar el tren matinal ☕🥐" },
-      { days: 7, title: "Sopar Romàntic a BCN", desc: "Tria el restaurant de Barcelona que vulguis 🍷" },
-      { days: 14, title: "Massatge de Peus/Esquena", desc: "30 min de relax post-estudi garantits 💆‍♀️" },
-      { days: 30, title: "Escapada de Cap de Setmana", desc: "Celebració oficial per la meitat del First preparat! 🚗💨" }
-    ];
+function nextQuestion(){
+  session.pos++;
+  if(session.pos<session.ids.length){ renderQuestion(); return; }
+  finish();
+}
 
-    // --- GESTIÓ D'ESTAT (Local Storage persistent) ---
-    let xp = parseInt(localStorage.getItem('fce_helena_xp') || 0);
-    let streak = parseInt(localStorage.getItem('fce_helena_streak') || 1);
-    let lastVisit = localStorage.getItem('fce_helena_last_date');
-    let currentTransIdx = parseInt(localStorage.getItem('fce_helena_trans_idx') || 0);
-    let currentCardIdx = 0;
+function finish(){
+  xp+=session.points;
+  if(session.isDaily && !doneDates.includes(todayKey())){
+    const yesterday=new Date(Date.now()-864e5);
+    const yKey=yesterday.getFullYear()+'-'+String(yesterday.getMonth()+1).padStart(2,'0')+'-'+String(yesterday.getDate()).padStart(2,'0');
+    streak = doneDates.includes(yKey) ? streak+1 : 1;
+    doneDates.push(todayKey());
+  }
+  save();
+  document.getElementById('xp').textContent=xp;
+  document.getElementById('streak').textContent=streak;
+  document.getElementById('done-title').textContent = session.isDaily ? 'Fet per avui, Helena!' : 'Ronda extra feta!';
+  document.getElementById('done-text').textContent = session.correct===session.ids.length
+    ? 'Perfecte, tot encertat. Així es fa! 🌟'
+    : 'Bona feina. Les que han costat tornaran un altre dia, a poc a poc.';
+  document.getElementById('done-points').textContent='+'+session.points;
+  document.getElementById('done-correct').textContent=session.correct+'/'+session.ids.length;
+  document.getElementById('done-streak').textContent=streak;
+  show('done');
+  if(typeof confetti==='function') confetti({particleCount:130,spread:85,origin:{y:.6}});
+}
 
-    // Comprovació de racha
-    const today = new Date().toDateString();
-    if (lastVisit) {
-      const yesterday = new Date(Date.now() - 864e5).toDateString();
-      if (lastVisit !== today && lastVisit !== yesterday) {
-        streak = 1; // Si va fallar més d'un dia es reinicia la ratxa
-      } else if (lastVisit === yesterday) {
-        streak++;
-      }
-    }
-    localStorage.setItem('fce_helena_last_date', today);
-    localStorage.setItem('fce_helena_streak', streak);
-
-    function addXP(points) {
-      xp += points;
-      localStorage.setItem('fce_helena_xp', xp);
-      document.getElementById('xp-num').textContent = xp;
-      updateProgression();
-      if (navigator.vibrate) navigator.vibrate(50);
-    }
-
-    function updateProgression() {
-      document.getElementById('streak-num').textContent = streak;
-      document.getElementById('xp-num').textContent = xp;
-      
-      // Progrés per estacions (Mes 1: Sabadell, Mes 2: Sant Cugat, Mes 3: Pl. Catalunya)
-      const progressBar = document.getElementById('progress-bar');
-      const stationText = document.getElementById('station-name');
-      const rankBadge = document.getElementById('rank-badge');
-      const monthNum = document.getElementById('month-num');
-
-      let pct = Math.min(100, Math.floor((xp / 300) * 100));
-      progressBar.style.width = Math.max(8, pct) + '%';
-
-      if (xp < 80) {
-        stationText.textContent = "Sabadell Rambla";
-        rankBadge.textContent = "Passatgera B2";
-        monthNum.textContent = "1";
-      } else if (xp < 180) {
-        stationText.textContent = "Sant Cugat";
-        rankBadge.textContent = "Domini de Cambridge";
-        monthNum.textContent = "2";
-      } else if (xp < 260) {
-        stationText.textContent = "Sarrià";
-        rankBadge.textContent = "Especialista FCE";
-        monthNum.textContent = "3";
-      } else {
-        stationText.textContent = "Pl. Catalunya 🎓";
-        rankBadge.textContent = "Nivell First Preparat!";
-        monthNum.textContent = "Exam Ready";
-      }
-      renderRewards();
-    }
-
-    function renderRewards() {
-      const container = document.getElementById('rewards-container');
-      container.innerHTML = '';
-      rewardsList.forEach(r => {
-        const isUnlocked = streak >= r.days;
-        const box = document.createElement('div');
-        box.className = `p-3 rounded-xl border transition-all ${isUnlocked ? 'bg-rose-950/40 border-rose-500 text-rose-200 shadow-sm' : 'bg-slate-800/40 border-slate-700/60 text-slate-500 opacity-60'}`;
-        box.innerHTML = `
-          <div class="flex items-center justify-between mb-1">
-            <span class="font-bold text-[11px] ${isUnlocked ? 'text-rose-400' : 'text-slate-400'}">${r.days} Dies Ratxa</span>
-            <span class="text-xs">${isUnlocked ? '🔓 DISPONIBLE' : '🔒 Bloquejat'}</span>
-          </div>
-          <p class="font-black text-xs text-white leading-tight">${r.title}</p>
-          <p class="text-[9px] mt-1 text-slate-300 leading-snug">${r.desc}</p>
-        `;
-        container.appendChild(box);
-      });
-    }
-
-    // --- PESTAÑAS (Anada / Tornada) ---
-    function switchTab(tab) {
-      const isIda = tab === 'ida';
-      document.getElementById('section-ida').classList.toggle('hidden', !isIda);
-      document.getElementById('section-vuelta').classList.toggle('hidden', isIda);
-      document.getElementById('tab-ida').className = isIda ? 'py-2.5 px-3 rounded-lg text-xs font-bold transition-all bg-indigo-600 text-white shadow-sm flex items-center justify-center gap-1.5' : 'py-2.5 px-3 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white flex items-center justify-center gap-1.5';
-      document.getElementById('tab-vuelta').className = !isIda ? 'py-2.5 px-3 rounded-lg text-xs font-bold transition-all bg-indigo-600 text-white shadow-sm flex items-center justify-center gap-1.5' : 'py-2.5 px-3 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white flex items-center justify-center gap-1.5';
-    }
-
-    // --- TEMPORITZADOR DE TREN (12 MIN) ---
-    let timerDuration = 12 * 60;
-    let timerInt = null;
-    function toggleTrainTimer() {
-      const btn = document.getElementById('timer-btn');
-      if (timerInt) {
-        clearInterval(timerInt);
-        timerInt = null;
-        btn.textContent = "Continuar";
-        btn.className = "bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-xl text-xs font-bold transition shadow-md";
-      } else {
-        btn.textContent = "Pausa";
-        btn.className = "bg-rose-600 hover:bg-rose-500 text-white px-4 py-2 rounded-xl text-xs font-bold transition shadow-md";
-        timerInt = setInterval(() => {
-          timerDuration--;
-          const m = Math.floor(timerDuration / 60);
-          const s = timerDuration % 60;
-          document.getElementById('timer-text').textContent = `${m}:${s < 10 ? '0' : ''}${s}`;
-          if (timerDuration <= 0) {
-            clearInterval(timerInt);
-            timerInt = null;
-            playRewardSound('fanfare');
-            confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
-            alert("🚆 Trajecte completat, Helena! Has aprofitat el viatge per sumar al teu First Certificate. Molt bona feina! ❤️");
-            addXP(25);
-          }
-        }, 1000);
-      }
-    }
-
-    // --- LÒGICA D'USE OF ENGLISH (Part 4) ---
-    function loadTransformation() {
-      const item = transformExercises[currentTransIdx % transformExercises.length];
-      document.getElementById('trans-origin').textContent = `"${item.origin}"`;
-      document.getElementById('trans-keyword').textContent = item.keyword;
-      document.getElementById('trans-prefix').textContent = item.prefix;
-      document.getElementById('trans-suffix').textContent = item.suffix;
-      document.getElementById('trans-input').value = '';
-      document.getElementById('trans-input').disabled = false;
-      document.getElementById('trans-feedback').className = "mt-3 p-3.5 rounded-xl hidden text-xs leading-relaxed";
-      document.getElementById('trans-next-btn').classList.add('hidden');
-      document.getElementById('trans-check-btn').classList.remove('hidden');
-    }
-
-    function checkTransformation() {
-      const item = transformExercises[currentTransIdx % transformExercises.length];
-      const val = document.getElementById('trans-input').value.trim().toLowerCase();
-      const feedback = document.getElementById('trans-feedback');
-      feedback.classList.remove('hidden');
-
-      const isOk = item.answers.some(ans => ans.toLowerCase() === val);
-      document.getElementById('trans-input').disabled = true;
-      document.getElementById('trans-check-btn').classList.add('hidden');
-      document.getElementById('trans-next-btn').classList.remove('hidden');
-
-      if (isOk) {
-        playRewardSound('correct');
-        confetti({ particleCount: 40, spread: 50, origin: { y: 0.7 } });
-        feedback.className = "mt-3 p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-500/50 text-emerald-300 text-xs leading-relaxed";
-        feedback.innerHTML = `<strong>Molt bona, Helena! 🌟 (+10 XP)</strong><br><span class="opacity-90 mt-1 block">${item.explanation}</span>`;
-        addXP(10);
-        document.getElementById('ida-status').textContent = "Completat avui ✓";
-      } else {
-        feedback.className = "mt-3 p-3.5 rounded-xl bg-rose-950/60 border border-rose-500/50 text-rose-300 text-xs leading-relaxed";
-        feedback.innerHTML = `<strong>Compte amb el patró!</strong> La resposta exacta era: <strong class="text-white underline">${item.answers[0].toUpperCase()}</strong>.<br><span class="opacity-90 mt-1 block">${item.explanation}</span>`;
-      }
-    }
-
-    function nextTransformation() {
-      currentTransIdx++;
-      localStorage.setItem('fce_helena_trans_idx', currentTransIdx);
-      loadTransformation();
-    }
-
-    // --- LÒGICA DE LES FLASHCARDS (Tornada) ---
-    function updateCard() {
-      const item = phrasalCards[currentCardIdx % phrasalCards.length];
-      const card = document.querySelector('.flip-card');
-      card.classList.remove('flipped');
-      setTimeout(() => {
-        document.getElementById('card-term').textContent = item.term;
-        document.getElementById('card-def').textContent = item.def;
-        document.getElementById('card-ex').textContent = item.ex;
-        document.getElementById('card-tip').textContent = item.tip;
-        document.getElementById('card-counter').textContent = `${(currentCardIdx % phrasalCards.length) + 1} / ${phrasalCards.length}`;
-      }, 150);
-    }
-
-    function toggleCardFlip(elem) { elem.classList.toggle('flipped'); }
-    function nextCard() { currentCardIdx++; updateCard(); }
-    function prevCard() { if (currentCardIdx > 0) currentCardIdx--; updateCard(); }
-    function markCardLearned() {
-      playRewardSound('correct');
-      addXP(5);
-      nextCard();
-      document.getElementById('vuelta-status').textContent = "Completat avui ✓";
-    }
-
-    // Inicialització
-    window.onload = () => {
-      updateProgression();
-      loadTransformation();
-      updateCard();
-    };
-  </script>
+function goHome(){ renderHome(); }
+renderHome();
+</script>
 </body>
 </html>
