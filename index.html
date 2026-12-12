@@ -6,6 +6,14 @@
 <meta property="og:title" content="Helena, 3 minuts d'anglès">
 <meta property="og:description" content="Una mica cada dia: preguntes curtes, punts i ratxa, sense pressió.">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#db2777">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Helena English">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
 <title>Helena · 3 minuts d'anglès</title>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 <style>
@@ -58,6 +66,8 @@
     <div class="week" id="week"></div>
     <button class="primary" id="start-btn" onclick="startDaily()">Començar el repte d'avui</button>
     <button class="secondary" onclick="startExtra()">Una ronda extra de 3</button>
+    <button class="secondary hidden" id="install-btn" onclick="installApp()">📱 Instal·la-la com una app</button>
+    <p class="muted small" id="install-hint" style="text-align:center;margin:10px 0 0">Al mòbil: menú del navegador → «Afegeix a la pantalla d'inici» i la tindràs com una app.</p>
     <div class="rewards">
       <p class="muted small" style="margin-bottom:2px"><b>Petites recompenses per ratxa</b> · a cobrar a l'Oriol 😉</p>
       <div id="rewards"></div>
@@ -158,7 +168,73 @@ const BANK = [
 ["Phrasal verb","She turned ___ the job offer.",["down","up the volume","off the light yesterday"],0,"She said no.","“Turn down” també = rebutjar."],
 ["Collocation","Don't ___ a noise, the baby is sleeping.",["make","do a noise yesterday","take a noise"],0,"Noise goes with this verb.","“Make a noise” = fer soroll."],
 ["Vocabulari","“Remember” is the opposite of…",["forget","arrive","borrow"],0,"Think about memory.","Remember = recordar; forget = oblidar."],
-["Gramàtica suau","By this time tomorrow, I ___ in London.",["will be","was yesterday","am be"],0,"Tomorrow at this time.","“Will be” per a un moment futur."]
+["Gramàtica suau","By this time tomorrow, I ___ in London.",["will be","was yesterday","am be"],0,"Tomorrow at this time.","“Will be” per a un moment futur."],
+["Vocabulari","What does “hungry” mean?",["Que té gana","Que té son","Que té fred"],0,"Time for lunch.","“Hungry” = que té gana."],
+["Completa","I ___ TV in the evening.",["watch","look a book","listen a film"],0,"With your eyes, on a screen.","“Watch TV” = mirar la tele."],
+["Phrasal verb","Please sit ___ and relax.",["down","up early","out of"],0,"On a chair.","“Sit down” = seure."],
+["Vocabulari","Which one is a drink?",["Juice","Cheese","Bread"],0,"Orange, apple…","“Juice” = suc."],
+["Gramàtica suau","They ___ happy today.",["are","is","am"],0,"They = plural.","They are happy."],
+["Collocation","I ___ to bed at eleven.",["go","make a bed yesterday","do bed"],0,"At night.","“Go to bed” = anar a dormir."],
+["Completa","Yesterday we ___ to the beach.",["went","go","goes"],0,"Yesterday = past of go.","Go → went."],
+["Vocabulari","“Fast” is the opposite of…",["slow","small","quiet"],0,"Think about speed.","Fast = ràpid; slow = lent."],
+["Phrasal verb","Turn ___ the light, please. It's dark.",["on","off yesterday","down shoes"],0,"We need light.","“Turn on” = encendre."],
+["Gramàtica suau","___ is your name?",["What","Where yesterday","When Monday"],0,"Helena, for example.","“What is your name?”"],
+["Completa","I have ___ brother and two sisters.",["one","a yesterday","an Monday"],0,"A number.","One brother = un germà."],
+["Vocabulari","What colour is the sky on a sunny day?",["Blue","Green","Brown"],0,"Look up.","“Blue” = blau."],
+["Collocation","She ___ her teeth twice a day.",["brushes","washes a car","makes teeth"],0,"With a toothbrush.","“Brush your teeth” = rentar-se les dents."],
+["Completa","The cat is ___ the bed.",["under","between Monday","at yesterday"],0,"Below, not on top.","“Under” = sota."],
+["Vocabulari","Which word means “a small house in the countryside”?",["Cottage","Office","Station"],0,"Small and cosy.","“Cottage” = caseta de camp."],
+["Phrasal verb","I get ___ at seven every day.",["up","out of milk","together"],0,"Leave your bed.","“Get up” = llevar-se."],
+["Gramàtica suau","He ___ like coffee.",["doesn't","don't yesterday","isn't like"],0,"He / she / it + doesn't.","He doesn't like coffee."],
+["Completa","We are going ___ holiday in August.",["on","in Monday","at yesterday"],0,"A fixed phrase.","“Go on holiday” = anar de vacances."],
+["Vocabulari","“Clean” is the opposite of…",["dirty","easy","early"],0,"Think about a messy room.","Clean = net; dirty = brut."],
+["Collocation","Can you ___ me a favour?",["do","make a favour yesterday","take favour"],0,"Help me, please.","“Do me a favour” = fes-me un favor."],
+["Completa","She speaks English very ___.",["well","good yesterday","best Monday"],0,"How does she speak?","Well = bé (adverbi)."],
+["Phrasal verb","Look ___! There's a car coming.",["out","after the cat","for keys yesterday"],0,"Be careful!","“Look out!” = compte!"],
+["Vocabulari","Which one do you read?",["A book","A chair","A spoon"],0,"Pages and words.","“Book” = llibre."],
+["Gramàtica suau","I ___ never been to Japan.",["have","has yesterday","am never"],0,"I have + past participle.","I have never been… = mai he estat…"],
+["Completa","Dinner is ready. Come and ___ down.",["sit","seat yesterday","sitting Monday"],0,"At the table.","“Sit down” = seu."],
+["Vocabulari","What does “cheap” mean?",["Barat","Car","Ràpid"],0,"A low price.","“Cheap” = barat."],
+["Collocation","I ___ a lot of time with my friends.",["spend","make time yesterday","do time"],0,"Time goes with this verb.","“Spend time” = passar temps."],
+["Completa","This is ___ bag, not yours.",["my","me yesterday","I Monday"],0,"Possessive adjective.","My bag = la meva bossa."],
+["Phrasal verb","The plane takes ___ at nine.",["off","up early","out of"],0,"It leaves the ground.","“Take off” també = enlairar-se."],
+["Vocabulari","Which word is a feeling?",["Happy","Table","Quickly"],0,"A smile shows it.","“Happy” = content/a."],
+["Gramàtica suau","___ she live near here?",["Does","Do yesterday","Is live"],0,"Questions with she.","Does she live…?"],
+["Completa","I'm afraid ___ spiders.",["of","from Monday","at yesterday"],0,"Afraid ___ something.","“Afraid of” = tenir por de."],
+["Vocabulari","“Begin” is similar to…",["start","finish","wait"],0,"The first moment.","Begin = start = començar."],
+["Collocation","He ___ a mistake in the exam.",["made","did a mistake yesterday","took mistake"],0,"Mistakes go with this verb.","“Make a mistake” = cometre un error."],
+["Completa","We met ___ a café in town.",["in","on Monday yesterday","at June"],0,"Inside a place.","In a café = en un cafè."],
+["Phrasal verb","She looks ___ her mother.",["like","after yesterday","for keys"],0,"Similar faces.","“Look like” = assemblar-se a."],
+["Vocabulari","What do you use to write?",["A pen","A plate","A shoe"],0,"Ink on paper.","“Pen” = bolígraf."],
+["Gramàtica suau","There isn't ___ milk left.",["any","some yesterday","many Monday"],0,"Negative sentences.","Any en frases negatives."],
+["Completa","He arrived ___ than expected.",["earlier","early yesterday","earliest Monday"],0,"Comparative of early.","Earlier than = més d'hora que."],
+["Vocabulari","“Strong” is the opposite of…",["weak","loud","brave yesterday"],0,"Think about muscles.","Strong = fort; weak = feble."],
+["Collocation","I ___ shopping on Saturdays.",["go","make shopping yesterday","do a shop"],0,"Go + -ing activities.","“Go shopping” = anar de compres."],
+["Completa","The keys ___ on the table a minute ago.",["were","was yesterday","is Monday"],0,"Keys = plural, past.","The keys were…"],
+["Phrasal verb","Can you pick me ___ at six?",["up","out of milk","together"],0,"Come and get me by car.","“Pick up” = recollir algú."],
+["Vocabulari","Which one is in a kitchen?",["A fridge","A bed","A bicycle"],0,"Cold food inside.","“Fridge” = nevera."],
+["Transformació amb opcions","“I can't swim.” → I don't know ___ swim.",["how to","what yesterday","where Monday"],0,"Know + how to.","“Know how to swim” = saber nedar."],
+["Completa","She is good ___ maths.",["at","in Monday","on yesterday"],0,"Good ___ something.","“Good at” = bo/na en."],
+["Vocabulari","What does “borrow” mean?",["Demanar prestat","Prestar","Comprar"],0,"Take it for a while, then return it.","Borrow = demanar prestat; lend = prestar."],
+["Collocation","We ___ a great time yesterday.",["had","made a time","did time yesterday"],0,"Enjoy yourselves.","“Have a great time” = passar-s'ho molt bé."],
+["Completa","You should ___ more water.",["drink","drinks","drinking yesterday"],0,"Should + verb base.","You should drink…"],
+["Phrasal verb","Don't throw ___ that box, I need it.",["away","up early","out of"],0,"Put it in the bin.","“Throw away” = llençar."],
+["Vocabulari","“Quiet” is the opposite of…",["noisy","clean","bright"],0,"Think about sound.","Quiet = silenciós; noisy = sorollós."],
+["Gramàtica suau","My house is ___ than yours.",["bigger","big yesterday","biggest Monday"],0,"Comparative with than.","Bigger than = més gran que."],
+["Completa","I was born ___ 1995.",["in","on Monday","at yesterday"],0,"Years take “in”.","In 1995 = el 1995."],
+["Vocabulari","Which word means “a person who cooks in a restaurant”?",["Chef","Driver","Farmer"],0,"In the kitchen.","“Chef” = xef."],
+["Collocation","She ___ a deep breath and relaxed.",["took","made breath yesterday","did breath"],0,"Breathe in slowly.","“Take a deep breath” = respirar profundament."],
+["Completa","We don't have ___ time, hurry up!",["much","many yesterday","a Monday"],0,"Time is uncountable.","Much time = gaire temps."],
+["Phrasal verb","I need to find ___ the answer.",["out","up early","together"],0,"Discover it.","“Find out” = esbrinar."],
+["Vocabulari","What does “shy” mean?",["Tímid/a","Valent/a","Cansat/ada"],0,"Quiet with new people.","“Shy” = tímid/a."],
+["Transformació amb opcions","“Let's go home.” → Why don't we ___ home?",["go","going yesterday","goes Monday"],0,"Why don't we + verb base.","“Why don't we go…?” per proposar."],
+["Completa","The soup tastes ___.",["delicious","deliciously yesterday","delight Monday"],0,"Taste + adjective.","It tastes delicious = és boníssima."],
+["Vocabulari","Which one can fly?",["A bird","A fish","A dog"],0,"Wings!","“Bird” = ocell."],
+["Collocation","Please ___ your best, that's enough.",["do","make best yesterday","take best"],0,"Try as well as you can.","“Do your best” = fer-ho tan bé com puguis."],
+["Completa","He has ___ finished his homework.",["just","yesterday Monday","already yesterday"],0,"A moment ago.","“Have just finished” = acabo de…"],
+["Phrasal verb","We set ___ early to avoid traffic.",["off","up a tent yesterday","out of"],0,"Start a journey.","“Set off” = sortir / posar-se en marxa."],
+["Vocabulari","“Polite” is the opposite of…",["rude","kind yesterday","funny Monday"],0,"Please and thank you.","Polite = educat; rude = groller."]
+
 ];
 
 const REWARDS = [
@@ -336,6 +412,24 @@ function finish(){
 }
 
 function goHome(){ renderHome(); }
+
+// Instal·lable com una app del mòbil (PWA) i usable sense connexió
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt', e=>{
+  e.preventDefault(); installPrompt=e;
+  document.getElementById('install-btn').classList.remove('hidden');
+  document.getElementById('install-hint').classList.add('hidden');
+});
+async function installApp(){
+  if(!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt=null;
+  document.getElementById('install-btn').classList.add('hidden');
+}
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
 renderHome();
 </script>
 </body>
